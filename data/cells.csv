@@ -1,0 +1,4 @@
+name,capacity_min_ah,capacity_typ_ah,nominal_v,v_max,v_min_datasheet,i_cont_max_a,dcir_mohm,dcir_condition,mass_kg,diameter_mm,height_mm,current_condition,source_url
+Molicel INR-21700-P42A,4.0,4.2,3.6,4.2,2.5,45,16.0,"typical; 10 A, 1 s",0.070,21.7,70.2,no condition stated,https://www.rcscomponents.kiev.ua/datasheets/INR21700P42A-V4-80092.pdf
+Molicel INR-21700-P45B,4.3,4.5,3.6,4.2,2.5,45,15.0,"typical; 50 % SoC",0.070,21.55,70.15,80 degC cut-off,https://www.imrbatteries.com/content/molicel_p45b.pdf
+Molicel INR-21700-P50B,4.85,5.0,3.6,4.2,2.5,60,12.8,"typical; 50 % SoC",0.071,21.55,70.15,80 degC cut-off,https://www.fsaeonline.com/content/Molicel-TDS--INR-21700-P50B-80122.pdf

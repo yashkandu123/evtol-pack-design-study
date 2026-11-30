@@ -1,0 +1,66 @@
+# Every value in this file is a design assumption unless a comment says otherwise.
+# Change a value, rerun `python -m src.report`, and compare the results.
+
+[aircraft]
+dry_mass_kg = 8.0            # airframe, motors, ESCs, avionics (no battery, no payload)
+payload_kg = 2.0
+rotor_count = 4
+rotor_diameter_m = 0.56      # about 22 inch
+figure_of_merit = 0.65       # rotor efficiency in hover
+drive_efficiency = 0.80      # motor and ESC combined
+avionics_power_w = 30.0
+
+[[mission]]                  # power_factor scales rotor power relative to hover
+name = "take-off and climb"
+duration_s = 60
+power_factor = 1.30
+
+[[mission]]
+name = "cruise"
+duration_s = 480
+power_factor = 0.90
+
+[[mission]]
+name = "descent and landing"
+duration_s = 60
+power_factor = 1.15
+
+[[mission]]
+name = "reserve hover"
+duration_s = 90
+power_factor = 1.00
+
+[pack]
+series = 12                  # 43.2 V nominal, 50.4 V fully charged
+parallel_options = [1, 2, 3, 4, 5, 6]
+mass_overhead_factor = 1.35  # pack mass / bare cell mass
+interconnect_resistance_mohm = 8.0   # busbars, fuse, connector, wiring (whole pack)
+
+[cell_model]
+resistance_factor = 1.3      # allowance for sustained load; datasheet DCIR is a short-pulse value
+specific_heat_j_per_kgk = 900.0
+heat_transfer_w_per_m2k = 10.0       # weak forced air on the cylindrical surface
+
+[limits]
+min_loaded_cell_voltage_v = 2.8
+current_derating = 0.8       # fraction of datasheet continuous current
+max_cell_temperature_c = 70.0        # 10 K below the 80 degC cut-off
+min_final_soc = 0.15
+
+[[cases]]
+name = "new pack, 25 degC"
+ambient_c = 25.0
+capacity_factor = 1.00
+ageing_resistance_factor = 1.0
+
+[[cases]]
+name = "aged pack, 25 degC"
+ambient_c = 25.0
+capacity_factor = 0.80
+ageing_resistance_factor = 1.5
+
+[[cases]]
+name = "aged pack, 40 degC"
+ambient_c = 40.0
+capacity_factor = 0.80
+ageing_resistance_factor = 1.5
